@@ -41,9 +41,13 @@ $(OUT): $(OBJS)
 	@echo "Linking..."
 	$(LD) -o $@ $^ $(LDFLAGS)
 
+va_arg: va_arg.o
+	@echo "Building $@"
+	$(LD) -o $@ $^ $(LDFLAGS)
+
 all: $(OUT)
 
 .PHONY: clean
 clean:
 	@echo "Cleaning up..."
-	rm -rf *.i *.s *.o $(OUT)
+	rm -rf *.i *.s *.o $(OUT) va_arg
